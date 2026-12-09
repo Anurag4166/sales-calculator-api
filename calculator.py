@@ -1,0 +1,52 @@
+
+def calculate(operation: str, values: list[float]):
+    if operation == "add":
+        result = sum(values)
+
+    elif operation == "subtract":
+        result = values[0] - sum(values[1:])
+
+    elif operation == "multiply":
+        result = 1
+        for value in values:
+            result *= value
+
+    elif operation == "divide":
+        result = values[0]
+        for value in values[1:]:
+            if value == 0:
+                raise ValueError("Division by zero is not allowed")
+            result /= value
+
+    elif operation == "average":
+        result = sum(values) / len(values)
+
+    elif operation == "percentage":
+        if len(values) != 2:
+            raise ValueError("Percentage requires two values")
+        result = (values[0] / 100) * values[1]
+
+    elif operation == "growth":
+        if len(values) != 2:
+            raise ValueError("Growth requires old and new values")
+
+        old_value, new_value = values
+
+        if old_value == 0:
+            raise ValueError("Cannot calculate growth from zero")
+
+        result = ((new_value - old_value) / old_value) * 100
+
+    elif operation == "difference":
+        if len(values) != 2:
+            raise ValueError("Difference requires two values")
+        result = abs(values[0] - values[1])
+
+    else:
+        raise ValueError("Unsupported mathematical operation")
+
+    return {
+        "operation": operation,
+        "input_values": values,
+        "result": round(result, 4)
+    }
