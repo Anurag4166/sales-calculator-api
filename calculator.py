@@ -42,6 +42,28 @@ def calculate(operation: str, values: list[float]):
             raise ValueError("Difference requires two values")
         result = abs(values[0] - values[1])
 
+    
+    elif operation == "cagr":
+        if len(values) != 3:
+            raise ValueError(
+                "CAGR requires beginning value, ending value, and number of years"
+            )
+
+        beginning_value, ending_value, years = values
+
+        if beginning_value <= 0:
+            raise ValueError("Beginning value must be greater than zero")
+
+        if ending_value < 0:
+            raise ValueError("Ending value cannot be negative")
+
+        if years <= 0:
+            raise ValueError("Number of years must be positive")
+
+        result = (
+            (ending_value / beginning_value) ** (1 / years) - 1
+        ) * 100
+
     else:
         raise ValueError("Unsupported mathematical operation")
 

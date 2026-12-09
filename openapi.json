@@ -8,8 +8,8 @@
 
 "servers": [
   {
-    "url": "https://t0vtv02t-8000.inc1.devtunnels.ms",
-    "description": "Sales Calculator API"
+    "url": "https://sales-calculator-api.onrender.com",
+    "description": "Cloud-hosted Sales Calculator API"
   }
 ],
   "paths": {
