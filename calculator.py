@@ -26,6 +26,17 @@ def calculate(operation: str, values: list[float]):
             raise ValueError("Percentage requires two values")
         result = (values[0] / 100) * values[1]
 
+    elif operation == "share":
+        if len(values) != 2:
+            raise ValueError("Share requires channel value and total")
+
+        channel_value, total = values
+
+        if total == 0:
+            raise ValueError("Cannot calculate share when total is zero")
+
+        result = (channel_value / total) * 100
+
     elif operation == "growth":
         if len(values) != 2:
             raise ValueError("Growth requires old and new values")
