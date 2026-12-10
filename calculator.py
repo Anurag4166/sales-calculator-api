@@ -72,3 +72,4 @@ def calculate(operation: str, values: list[float]):
         "input_values": values,
         "result": round(result, 4)
     }
+
