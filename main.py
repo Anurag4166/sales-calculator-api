@@ -6,14 +6,19 @@ from calculator import calculate
 app = FastAPI(
     title="Sales Calculator API",
     description="Performs mathematical calculations on sales data.",
-    version="1.1.0"
+    version="1.2.0"
 )
 
 
 # Existing single calculation request
 class CalculationRequest(BaseModel):
     operation: str = Field(
-        description="Operation: add, subtract, multiply, divide, average, percentage, growth, difference, cagr"
+        description=(
+            "Operations: add, subtract, multiply, divide, average, "
+            "percentage, share, growth, difference, cagr, median, "
+            "maximum, minimum, range, variance, "
+            "variance_percentage, ratio"
+        )
     )
     values: list[float] = Field(
         description="Numbers required for the calculation",
@@ -26,7 +31,14 @@ class BatchCalculation(BaseModel):
     id: str = Field(
         description="Unique identifier for this calculation"
     )
-    operation: str
+    operation: str = Field(
+        description=(
+            "Operation: add, subtract, multiply, divide, average, "
+            "percentage, share, growth, difference, cagr, median, "
+            "maximum, minimum, range, variance, "
+            "variance_percentage, ratio"
+        )
+    )
     values: list[float] = Field(min_length=1)
 
 
@@ -53,7 +65,7 @@ def perform_calculation(request: CalculationRequest):
         raise HTTPException(status_code=400, detail=str(e))
 
 
-# New batch calculation endpoint
+# Batch calculation endpoint
 @app.post("/calculate/batch")
 def perform_batch_calculation(request: BatchCalculationRequest):
 

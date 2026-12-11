@@ -1,3 +1,5 @@
+import statistics
+
 
 def calculate(operation: str, values: list[float]):
     if operation == "add":
@@ -19,7 +21,43 @@ def calculate(operation: str, values: list[float]):
             result /= value
 
     elif operation == "average":
-        result = sum(values) / len(values)
+        result = statistics.mean(values)
+
+    
+    elif operation == "median":
+        result = statistics.median(values)
+
+    elif operation == "maximum":
+        result = max(values)
+
+    elif operation == "minimum":
+        result = min(values)
+
+    elif operation == "range":
+        result = max(values) - min(values)
+
+    
+    elif operation == "variance":
+        if len(values) != 2:
+            raise ValueError("Variance requires actual and budget values")
+        actual, budget = values
+        result = actual - budget
+
+    elif operation == "variance_percentage":
+        if len(values) != 2:
+            raise ValueError("Variance percentage requires actual and budget values")
+        actual, budget = values
+        if budget == 0:
+            raise ValueError("Budget cannot be zero")
+        result = ((actual - budget) / budget) * 100
+
+    elif operation == "ratio":
+        if len(values) != 2:
+            raise ValueError("Ratio requires two values")
+        first, second = values
+        if second == 0:
+            raise ValueError("Second value cannot be zero")
+        result = first / second
 
     elif operation == "percentage":
         if len(values) != 2:
