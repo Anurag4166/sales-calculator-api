@@ -5,20 +5,30 @@ from calculator import calculate
 
 app = FastAPI(
     title="Sales Calculator API",
-    description="Performs mathematical calculations on sales data.",
-    version="1.2.0"
+    description=(
+        "Performs mathematical and real-estate sales calculations, "
+        "including batch calculations."
+    ),
+    version="1.3.0"
 )
 
 
-# Existing single calculation request
+# Supported operations
+SUPPORTED_OPERATIONS = (
+    "add, subtract, multiply, divide, average, percentage, share, "
+    "growth, difference, cagr, median, maximum, minimum, range, "
+    "variance, variance_percentage, ratio, "
+    "sales_target_achievement, average_booking_value, "
+    "booking_conversion_rate, cancellation_rate, net_bookings, "
+    "collection_efficiency, outstanding_amount, "
+    "inventory_sold_percentage"
+)
+
+
+# Single calculation request
 class CalculationRequest(BaseModel):
     operation: str = Field(
-        description=(
-            "Operations: add, subtract, multiply, divide, average, "
-            "percentage, share, growth, difference, cagr, median, "
-            "maximum, minimum, range, variance, "
-            "variance_percentage, ratio"
-        )
+        description=f"Supported operations: {SUPPORTED_OPERATIONS}"
     )
     values: list[float] = Field(
         description="Numbers required for the calculation",
@@ -32,14 +42,12 @@ class BatchCalculation(BaseModel):
         description="Unique identifier for this calculation"
     )
     operation: str = Field(
-        description=(
-            "Operation: add, subtract, multiply, divide, average, "
-            "percentage, share, growth, difference, cagr, median, "
-            "maximum, minimum, range, variance, "
-            "variance_percentage, ratio"
-        )
+        description=f"Supported operations: {SUPPORTED_OPERATIONS}"
     )
-    values: list[float] = Field(min_length=1)
+    values: list[float] = Field(
+        description="Numbers required for the calculation",
+        min_length=1
+    )
 
 
 # Batch request containing multiple calculations
@@ -50,19 +58,6 @@ class BatchCalculationRequest(BaseModel):
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
-
-
-# Existing single calculation endpoint
-@app.post("/calculate")
-def perform_calculation(request: CalculationRequest):
-    try:
-        return calculate(
-            request.operation.lower(),
-            request.values
-        )
-
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
 
 
 # Batch calculation endpoint
