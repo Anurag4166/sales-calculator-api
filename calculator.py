@@ -1,21 +1,31 @@
-
+import math
 import statistics
 
 
 def calculate(operation: str, values: list[float]):
+    if not values:
+        raise ValueError("Values list cannot be empty")
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError("All input values must be finite numbers")
+
+    operation = operation.strip().lower()
 
     if operation == "add":
         result = sum(values)
 
     elif operation == "subtract":
+        if len(values) < 2:
+            raise ValueError("Subtract requires at least two values")
         result = values[0] - sum(values[1:])
 
     elif operation == "multiply":
-        result = 1
+        result = 1.0
         for value in values:
             result *= value
 
     elif operation == "divide":
+        if len(values) < 2:
+            raise ValueError("Divide requires at least two values")
         result = values[0]
         for value in values[1:]:
             if value == 0:
@@ -61,12 +71,12 @@ def calculate(operation: str, values: list[float]):
 
     elif operation == "percentage":
         if len(values) != 2:
-            raise ValueError("Percentage requires two values")
+            raise ValueError("Percentage requires percent and base value")
         result = (values[0] / 100) * values[1]
 
     elif operation == "share":
         if len(values) != 2:
-            raise ValueError("Share requires channel value and total")
+            raise ValueError("Share requires channel/part value and total")
         channel_value, total = values
         if total == 0:
             raise ValueError("Cannot calculate share when total is zero")
@@ -97,9 +107,7 @@ def calculate(operation: str, values: list[float]):
             raise ValueError("Ending value cannot be negative")
         if years <= 0:
             raise ValueError("Number of years must be positive")
-        result = (
-            (ending_value / beginning_value) ** (1 / years) - 1
-        ) * 100
+        result = ((ending_value / beginning_value) ** (1 / years) - 1) * 100
 
     # Real Estate Sales Operations
 
@@ -164,10 +172,13 @@ def calculate(operation: str, values: list[float]):
         result = (sold_units / total_units) * 100
 
     else:
-        raise ValueError("Unsupported mathematical operation")
+        raise ValueError(f"Unsupported mathematical operation: {operation}")
+
+    if not math.isfinite(result):
+        raise ValueError("Calculation produced a non-finite result")
 
     return {
         "operation": operation,
         "input_values": values,
-        "result": round(result, 4)
+        "result": round(result, 4),
     }
